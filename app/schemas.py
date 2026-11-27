@@ -49,4 +49,9 @@ class Session(BaseModel):
             ]
         }
     }
+
+
+class Prediction(BaseModel):
+    will_purchase: bool
+    probability: float
     
