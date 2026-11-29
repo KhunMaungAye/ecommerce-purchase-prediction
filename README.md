@@ -69,6 +69,66 @@ pip install -r requirements.txt
 These steps are for macOS and Linux. On Windows, see the
 [Python venv documentation](https://docs.python.org/3/library/venv.html).
 
+## Running the API
+
+The API needs the trained model, which is not stored in the repository. Create it first by running all cells in `notebooks/02_modelling.ipynb`. This saves the model to `models/purchase_model.joblib`.
+
+Start the server from the project root:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs to try the API in your browser.
+
+### Endpoints
+
+| Method | Path       | Description                                   |
+| ------ | ---------- | --------------------------------------------- |
+| GET    | `/health`  | Checks that the API is running                |
+| POST   | `/predict` | Predicts whether a session ends in a purchase |
+
+### Example
+
+Request body for `POST /predict` (one browsing session):
+
+```json
+{
+  "Administrative": 2,
+  "Administrative_Duration": 80.0,
+  "Informational": 0,
+  "Informational_Duration": 0.0,
+  "ProductRelated": 35,
+  "ProductRelated_Duration": 1200.5,
+  "BounceRates": 0.0,
+  "ExitRates": 0.015,
+  "PageValues": 25.0,
+  "SpecialDay": 0.0,
+  "Month": "Nov",
+  "OperatingSystems": 2,
+  "Browser": 2,
+  "Region": 1,
+  "TrafficType": 2,
+  "VisitorType": "New_Visitor",
+  "Weekend": false
+}
+```
+
+Response:
+
+```json
+{
+  "will_purchase": true,
+  "probability": 0.947
+}
+```
+
+## Running the tests
+
+```bash
+python -m pytest
+```
+
 ## Project status
 
 This project is still in progress.
@@ -76,5 +136,5 @@ This project is still in progress.
 - [x] Project setup and Git workflow
 - [x] Data exploration
 - [x] Model training and evaluation
-- [ ] Prediction API
+- [x] Prediction API
 - [ ] Frontend
