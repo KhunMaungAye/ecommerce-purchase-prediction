@@ -1,5 +1,7 @@
 # Online Shoppers Purchase Prediction
 
+![CI](https://github.com/KhunMaungAye/ecommerce-purchase-prediction/actions/workflows/ci.yml/badge.svg)
+
 Predicting whether a visitor to an online shop will make a purchase, based on how they browse the website during their session.
 
 ## Problem
@@ -71,7 +73,13 @@ These steps are for macOS and Linux. On Windows, see the
 
 ## Running the API
 
-The API needs the trained model, which is not stored in the repository. Create it first by running all cells in `notebooks/02_modelling.ipynb`. This saves the model to `models/purchase_model.joblib`.
+The API needs the trained model, which is not stored in the repository. Create it first:
+
+```bash
+python train.py
+```
+
+This trains the final model (about 2 seconds) and saves it to `models/purchase_model.joblib`.
 
 Start the server from the project root:
 
