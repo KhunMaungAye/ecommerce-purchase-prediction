@@ -19,10 +19,12 @@ CATEGORICAL_COLS = ["Month", "VisitorType", "OperatingSystems", "Browser", "Regi
 
 
 def build_pipeline(numeric_cols):
-    preprocessor = ColumnTransformer([
-        ("num", StandardScaler(), numeric_cols),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_COLS),
-    ])
+    preprocessor = ColumnTransformer(
+        [
+            ("num", StandardScaler(), numeric_cols),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_COLS),
+        ]
+    )
     model = RandomForestClassifier(
         n_estimators=300,
         class_weight="balanced",

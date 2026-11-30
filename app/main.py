@@ -4,7 +4,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI
 
-from app.schemas import Session, Prediction
+from app.schemas import Prediction, Session
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "purchase_model.joblib"
 model = joblib.load(MODEL_PATH)
@@ -25,4 +25,3 @@ def predict(session: Session):
         will_purchase=probability >= 0.5,
         probability=round(float(probability), 3),
     )
-

@@ -16,7 +16,9 @@ class Session(BaseModel):
     PageValues: float = Field(ge=0)
     SpecialDay: float = Field(ge=0, le=1)
 
-    Month: Literal["Jan", "Feb", "Mar", "Apr", "May", "June", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    Month: Literal[
+        "Jan", "Feb", "Mar", "Apr", "May", "June", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ]
     OperatingSystems: int
     Browser: int
     Region: int
@@ -54,4 +56,3 @@ class Session(BaseModel):
 class Prediction(BaseModel):
     will_purchase: bool
     probability: float
-    
