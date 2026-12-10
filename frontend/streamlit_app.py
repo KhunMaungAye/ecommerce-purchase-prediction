@@ -1,7 +1,9 @@
+import os
+
 import httpx
 import streamlit as st
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "June", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 VISITOR_TYPES = ["New_Visitor", "Returning_Visitor", "Other"]
