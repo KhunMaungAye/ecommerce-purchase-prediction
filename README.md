@@ -71,6 +71,21 @@ pip install -r requirements.txt
 These steps are for macOS and Linux. On Windows, see the
 [Python venv documentation](https://docs.python.org/3/library/venv.html).
 
+## Running with Docker
+
+The easiest way to run everything. You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed, with no Python setup.
+
+```bash
+docker compose up --build
+```
+
+This builds two images, one for the API (it trains the model during the build) and one for the web app, then starts both:
+
+- Web app: http://localhost:8501
+- API docs: http://localhost:8000/docs
+
+Stop with `Ctrl+C`, then remove the containers with `docker compose down`.
+
 ## Running the API
 
 The API needs the trained model, which is not stored in the repository. Create it first:
@@ -163,7 +178,6 @@ All planned features are complete. Possible improvements are listed below.
 
 ### Possible improvements
 
-- Package the API and web app with Docker so they run the same on any machine
 - Deploy the web app online so it can be tried without installing anything
 - Train a version of the model without `PageValues`, for predictions early in a session
 - Tune the decision threshold (currently 0.5) to balance precision and recall for a specific business goal
