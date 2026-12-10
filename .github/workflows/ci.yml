@@ -33,3 +33,13 @@ jobs:
 
       - name: Run tests
         run: python -m pytest
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Build Docker images
+        run: docker compose build
