@@ -82,4 +82,25 @@ if submitted:
         "VisitorType": visitor_type,
         "Weekend": weekend,
     }
-    st.json(session)
+
+    try:
+        response = httpx.post(f"{API_URL}/predict", json=session, timeout=5)
+        response.raise_for_status()
+    except httpx.HTTPError as error:
+        st.error(f"Prediction failed: {error}")
+        st.stop()
+
+    result = response.json()
+    probability = result["probability"]
+
+    st.subheader("Prediction")
+    st.metric("Purchase probability", f"{probability:.0%}")
+    st.progress(probability)
+
+    if result["will_purchase"]:
+        st.success("This session is likely to end in a purchase.")
+    else:
+        st.warning("This session is unlikely to end in a purchase.")
+
+    with st.expander("Data sent to the API"):
+        st.json(session)
