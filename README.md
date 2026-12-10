@@ -131,6 +131,20 @@ Response:
 }
 ```
 
+## Web app
+
+A simple Streamlit page lets you enter a session's details and see the prediction.
+
+![Streamlit app](images/streamlit_app.png)
+
+Start the API first (see above), then in a **second terminal**:
+
+```bash
+streamlit run frontend/streamlit_app.py
+```
+
+The app opens at http://localhost:8501. It sends the form to the API's `/predict` endpoint and shows the purchase probability.
+
 ## Running the tests
 
 ```bash
@@ -139,10 +153,17 @@ python -m pytest
 
 ## Project status
 
-This project is still in progress.
+All planned features are complete. Possible improvements are listed below.
 
 - [x] Project setup and Git workflow
 - [x] Data exploration
 - [x] Model training and evaluation
 - [x] Prediction API
-- [ ] Frontend
+- [x] Frontend
+
+### Possible improvements
+
+- Package the API and web app with Docker so they run the same on any machine
+- Deploy the web app online so it can be tried without installing anything
+- Train a version of the model without `PageValues`, for predictions early in a session
+- Tune the decision threshold (currently 0.5) to balance precision and recall for a specific business goal
